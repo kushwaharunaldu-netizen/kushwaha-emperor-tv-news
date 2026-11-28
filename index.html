@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushwaha Emperor TV News — आधिकारिक न्यूज़ पोर्टल</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      /* लोगो के रंगों से मेल खाती हुई थीम */
+      --navy-dark: #0f172a;
+      --blue-deep: #1e3a8a;
+      --accent-red: #b91c1c;
+      --gold: #d97706;
+      --gold-light: #fbbf24;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* टॉप बार */
+    .top-bar {
+      background: linear-gradient(90deg, var(--navy-dark), var(--blue-deep));
+      color: #f8fafc;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent-red);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #fff;
+      border-radius: 50%;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* हेडर और लोगो */
+    header {
+      background: linear-gradient(135deg, #0b132b 0%, #1c2541 60%, #3a0ca3 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #94a3b8;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      background-color: #1e293b;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle span {
+      color: #ffffff;
+      font-style: italic;
+      margin-left: 4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background-color: var(--gold);
+      color: #0f172a;
+      border-color: var(--gold-light);
+    }
+
+    /* ब्रेकिंग न्यूज़ */
+    .breaking-box {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .breaking-bar {
+      background-color: #ffffff;
+      border-left: 5px solid var(--accent-red);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .badge {
+      background-color: var(--accent-red);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .breaking-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    /* मुख्य कंटेनर */
+    main {
+      max-width: 1120px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .news-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .category-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background-color: #dbeafe;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .news-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .news-summary {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      padding: 12px 16px;
+      background-color: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .read-btn {
+      background-color: var(--blue-deep);
+      color: #fff;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .read-btn:hover {
+      background-color: var(--accent-red);
+    }
+
+    /* समाचार पढ़ने का पैनल */
+    .reader-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.7);
+      z-index: 200;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .reader-box {
+      max-width: 680px;
+      margin: 40px auto;
+      background-color: #fff;
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .reader-title {
+      font-size: 1.4rem;
+      margin: 8px 0 12px;
+      color: var(--navy-dark);
+    }
+
+    .reader-content {
+      color: var(--text);
+      font-size: 1rem;
+      white-space: pre-line;
+    }
+
+    /* फ़ुटर */
+    footer {
+      background-color: var(--navy-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.88rem;
+      border-top: 3px solid var(--gold);
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span id="liveDate">दिनांक लोड हो रही है...</span>
+    <span class="live-badge"><span class="live-dot"></span> LIVE NEWS PORTAL</span>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <!-- अपने लोगो को इसी फ़ोल्डर में logo.png नाम से सेव करें -->
+        <img
+          src="logo.png"
+          alt="Kushwaha Emperor TV News Logo"
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2245%22 font-size=%2218%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>Kushwaha</text><text x=%2250%22 y=%2272%22 font-size=%2216%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23fbbf24%22 text-anchor=%22middle%22>NEWS TV</text></svg>';"
+        />
+        <div class="brand-text">
+          <span class="brand-title">Kushwaha</span>
+          <span class="brand-subtitle">Emperor <span>TV News</span></span>
+        </div>
+      </a>
+
+      <nav id="categoryNav">
+        <button class="nav-btn active" data-category="सभी">सभी</button>
+        <button class="nav-btn" data-category="स्थानीय">स्थानीय</button>
+        <button class="nav-btn" data-category="शिक्षा">शिक्षा</button>
+        <button class="nav-btn" data-category="तकनीक">तकनीक</button>
+        <button class="nav-btn" data-category="कृषि">कृषि</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breaking-box">
+    <div class="breaking-bar">
+      <span class="badge">ब्रेकिंग न्यूज़</span>
+      <p class="breaking-text" id="breakingNewsText"></p>
+    </div>
+  </div>
+
+  <main>
+    <div>
+      <h1 class="section-title" id="sectionHeading">प्रमुख समाचार</h1>
+    </div>
+    <div class="news-grid" id="newsContainer"></div>
+  </main>
+
+  <div class="reader-modal" id="readerModal">
+    <div class="reader-box">
+      <button class="close-btn" id="closeModal" aria-label="बंद करें">&times;</button>
+      <span class="category-tag" id="modalCategory"></span>
+      <h2 class="reader-title" id="modalTitle"></h2>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 14px;" id="modalMeta"></p>
+      <div class="reader-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="year"></span> <strong>Kushwaha Emperor TV News</strong>. सर्वाधिकार सुरक्षित।</p>
+  </footer>
+
+  <script>
+    const newsData = [
+      {
+        id: 1,
+        category: "स्थानीय",
+        title: "ग्रामीण क्षेत्रों में सड़क और जल निकासी सुधार कार्य तेज",
+        summary: "स्थानीय प्रशासन ने पंचायत स्तर पर संपर्क मार्गों और नालियों के रखरखाव के लिए नया अभियान शुरू किया है।",
+        content: "स्थानीय स्तर पर आवागमन को सुगम बनाने के लिए पंचायत क्षेत्रों में कच्ची सड़कों के सुधार और जल निकासी व्यवस्था को दुरुस्त करने का कार्य शुरू कर दिया गया है।\n\nग्रामीणों ने बताया कि बरसात और फसल कटाई के समय बेहतर सड़क संपर्क से किसानों और छात्रों को सीधा लाभ मिलेगा। अधिकारियों ने गुणवत्ता बनाए रखने के निर्देश दिए हैं।",
+        date: "आज",
+        author: "Kushwaha Emperor TV डेस्क"
+      },
+      {
+        id: 2,
+        category: "शिक्षा",
+        title: "प्रतियोगी परीक्षाओं के लिए ऑनलाइन और ऑफलाइन नोट्स की बढ़ती मांग",
+        summary: "विद्यार्थी कम समय में रिवीजन के लिए अध्यायवार प्रश्न बैंक और संक्षिप्त नोट्स को प्राथमिकता दे रहे हैं।",
+        content: "प्रतियोगी परीक्षाओं की तैयारी कर रहे अभ्यर्थियों के बीच विषयवार वस्तुनिष्ठ प्रश्नों और संक्षिप्त सार-संग्रह का उपयोग तेजी से बढ़ रहा है।\n\nविशेषज्ञों का मानना है कि नियमित अभ्यास और पिछले वर्षों के प्रश्नपत्रों का विश्लेषण आत्मविश्वास बढ़ाने में मदद करता है।",
+        date: "आज",
+        author: "शिक्षा संवाददाता"
+      },
+      {
+        id: 3,
+        category: "तकनीक",
+        title: "मोबाइल से कोडिंग और वेब विकास सीखना हुआ आसान",
+        summary: "हल्के कोड एडिटर और ब्राउज़र टूल्स की मदद से छात्र स्मार्टफोन पर ही HTML, CSS और JavaScript का अभ्यास कर रहे हैं।",
+        content: "अब वेब पेज बनाने और बुनियादी प्रोग्रामिंग सीखने के लिए महंगे लैपटॉप की अनिवार्यता पहले जैसी नहीं रही।\n\nस्मार्टफोन पर उपलब्ध टेक्स्ट एडिटर और कीबोर्ड की सहायता से छात्र कहीं भी रहकर कोड लिखने, चलाने और उसका आउटपुट जांचने का अभ्यास कर सकते हैं।",
+        date: "कल",
+        author: "तकनीक टीम"
+      },
+      {
+        id: 4,
+        category: "कृषि",
+        title: "खेतों में नमी संरक्षण और उन्नत बीज चयन पर जोर",
+        summary: "कृषि विशेषज्ञों ने मेड़बंदी और सही किस्म के बीजों के चुनाव से बेहतर उत्पादन की सलाह दी है।",
+        content: "फसल की बेहतर पैदावार के लिए खेत की मेड़बंदी मजबूत रखने और मिट्टी की स्थिति के अनुसार बीज चुनने पर विशेष ध्यान दिया जा रहा है।\n\nसही समय पर सिंचाई और संतुलित पोषण प्रबंधन से फसल को रोगों से बचाने में सहायता मिलती है।",
+        date: "कल",
+        author: "कृषि डेस्क"
+      }
+    ];
+
+    const breakingHeadlines = [
+      "Kushwaha Emperor TV News पर देखें क्षेत्र की हर बड़ी और विश्वसनीय खबर सबसे पहले।",
+      "ग्रामीण संपर्क मार्गों के सुधार कार्य की समीक्षा बैठक आयोजित।",
+      "विद्यार्थियों के लिए अध्यायवार अभ्यास सामग्री तैयार करने पर विशेष सत्र।"
+    ];
+
+    const newsContainer = document.getElementById("newsContainer");
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const sectionHeading = document.getElementById("sectionHeading");
+    const breakingNewsText = document.getElementById("breakingNewsText");
+    const liveDate = document.getElementById("liveDate");
+    const yearSpan = document.getElementById("year");
+
+    const modal = document.getElementById("readerModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalContent = document.getElementById("modalContent");
+
+    const now = new Date();
+    liveDate.textContent = now.toLocaleDateString("hi-IN", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+    yearSpan.textContent = now.getFullYear();
+
+    let tickerIndex = 0;
+    function updateBreakingNews() {
+      breakingNewsText.textContent = breakingHeadlines[tickerIndex];
+      tickerIndex = (tickerIndex + 1) % breakingHeadlines.length;
+    }
+    updateBreakingNews();
+    setInterval(updateBreakingNews, 5000);
+
+    function renderNews(filterCategory = "सभी") {
+      newsContainer.innerHTML = "";
+      const filtered = filterCategory === "सभी"
+        ? newsData
+        : newsData.filter(item => item.category === filterCategory);
+
+      sectionHeading.textContent = filterCategory === "सभी"
+        ? "प्रमुख समाचार"
+        : `${filterCategory} समाचार`;
+
+      if (filtered.length === 0) {
+        newsContainer.innerHTML = "<p>इस श्रेणी में अभी कोई समाचार उपलब्ध नहीं है।</p>";
+        return;
+      }
+
+      filtered.forEach(news => {
+        const card = document.createElement("article");
+        card.className = "news-card";
+        card.innerHTML = `
+          <div class="card-body">
+            <span class="category-tag">${news.category}</span>
+            <h2 class="news-title">${news.title}</h2>
+            <p class="news-summary">${news.summary}</p>
+          </div>
+          <div class="card-footer">
+            <span>${news.date} • ${news.author}</span>
+            <button class="read-btn" onclick="openArticle(${news.id})">पूरा पढ़ें</button>
+          </div>
+        `;
+        newsContainer.appendChild(card);
+      });
+    }
+
+    window.openArticle = function(id) {
+      const article = newsData.find(n => n.id === id);
+      if (!article) return;
+      modalCategory.textContent = article.category;
+      modalTitle.textContent = article.title;
+      modalMeta.textContent = `प्रकाशित: ${article.date} | लेखक: ${article.author}`;
+      modalContent.textContent = article.content;
+      modal.style.display = "block";
+    };
+
+    closeModalBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        navButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNews(btn.dataset.category);
+      });
+    });
+
+    renderNews();
+  </script>
+</body>
+</html>
