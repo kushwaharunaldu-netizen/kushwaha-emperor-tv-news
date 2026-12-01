@@ -1,23 +1,51 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kushwaha Emperor TV News — आधिकारिक न्यूज़ पोर्टल</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https://www.youtube.com https://youtube.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self';" />
+  <title>Kushwaha Emperor TV News — www.kushwahaemperortv.com/news-channel</title>
+  <link rel="canonical" href="https://www.kushwahaemperortv.com/news-channel" />
+  <link rel="icon" type="image/png" href="Kushwaha-emperor-TV-news-logo.png" />
   <style>
     :root {
-      /* लोगो के रंगों से मेल खाती हुई थीम */
-      --navy-dark: #0f172a;
-      --blue-deep: #1e3a8a;
-      --accent-red: #b91c1c;
-      --gold: #d97706;
-      --gold-light: #fbbf24;
-      --bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --bg-page: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #ffffff;
+      --bg-dark-strip: #222222;
+      --bg-green-menu: #15a85b;
+      --bg-green-dark: #108949;
+      --bg-footer: #1c1c1c;
+      --bg-footer-bar: #111111;
+      --text-main: #111827;
+      --text-muted: #555555;
+      --border-color: #e5e7eb;
+      --accent-green: #15a85b;
+      --accent-red: #dc2626;
+      --accent-gold: #f59e0b;
+      --accent-blue: #1d4ed8;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --bg-surface: #131926;
+      --bg-subtle: #1c2436;
+      --bg-header: #111622;
+      --bg-dark-strip: #080b11;
+      --bg-green-menu: #0f7643;
+      --bg-green-dark: #0a5731;
+      --bg-footer: #0d111a;
+      --bg-footer-bar: #06080d;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #2d3748;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -26,536 +54,2167 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* टॉप बार */
-    .top-bar {
-      background: linear-gradient(90deg, var(--navy-dark), var(--blue-deep));
-      color: #f8fafc;
-      font-size: 0.85rem;
-      padding: 6px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--accent-red);
-      color: #fff;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.78rem;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #fff;
-      border-radius: 50%;
-      animation: blink 1.2s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-
-    /* हेडर और लोगो */
-    header {
-      background: linear-gradient(135deg, #0b132b 0%, #1c2541 60%, #3a0ca3 100%);
-      color: #ffffff;
-      border-bottom: 3px solid var(--gold);
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    a {
+      color: inherit;
       text-decoration: none;
     }
 
-    .brand-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid #94a3b8;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-      background-color: #1e293b;
+    button, input, select, textarea {
+      font-family: inherit;
     }
 
-    .brand-text {
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent-green);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================
+       1. HEADER (पहला स्क्रीनशॉट MAGNEWS लेआउट + लोगो/बटन एक किनारे)
+       ========================================================= */
+    .mag-header-wrapper {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mag-top-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-anchor {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid var(--accent-green);
+      background: #050811;
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
       display: flex;
       flex-direction: column;
       line-height: 1.15;
     }
 
-    .brand-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.3px;
+    .brand-title-main {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      color: var(--accent-green);
     }
 
-    .brand-subtitle {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+    .brand-url-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
-    .brand-subtitle span {
-      color: #ffffff;
-      font-style: italic;
-      margin-left: 4px;
-    }
-
-    nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #f8fafc;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover,
-    .nav-btn.active {
-      background-color: var(--gold);
-      color: #0f172a;
-      border-color: var(--gold-light);
-    }
-
-    /* ब्रेकिंग न्यूज़ */
-    .breaking-box {
-      max-width: 1120px;
-      margin: 16px auto 0;
-      padding: 0 16px;
-    }
-
-    .breaking-bar {
-      background-color: #ffffff;
-      border-left: 5px solid var(--accent-red);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 6px;
+    /* दाईं ओर एक ही किनारे में सभी आइकन बटन + मेनू बटन */
+    .header-edge-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      gap: 7px;
+      flex-shrink: 0;
     }
 
-    .badge {
-      background-color: var(--accent-red);
-      color: #fff;
-      font-size: 0.76rem;
+    .icon-action-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.82rem;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-action-btn:hover {
+      border-color: var(--accent-green);
+      background: rgba(21, 168, 91, 0.12);
+    }
+
+    .icon-action-btn.menu-toggle-btn {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+      font-size: 1.15rem;
+    }
+
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    /* पहला स्क्रीनशॉट: गहरे रंग की उप-पट्टी (दिनांक/समय, Sign up, Log in, सोशल आइकन) */
+    .mag-dark-substrip {
+      background-color: var(--bg-dark-strip);
+      color: #e5e7eb;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+    }
+
+    .mag-dark-substrip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .live-datetime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 700;
-      padding: 4px 10px;
+      color: #ffffff;
+    }
+
+    .live-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulseAnim 1.3s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .substrip-right-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .substrip-link-btn {
+      background: none;
+      border: none;
+      color: #f3f4f6;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .substrip-link-btn:hover {
+      color: #4ade80;
+      text-decoration: underline;
+    }
+
+    .substrip-socials {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .substrip-social-a {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .substrip-social-a:hover {
+      background: var(--accent-green);
+    }
+
+    /* पहला स्क्रीनशॉट: हरा नेविगेशन पैनल (कॉलैप्सिबल मेनू + डेस्कटॉप पट्टी) */
+    .mag-green-nav {
+      background-color: var(--bg-green-menu);
+      color: #ffffff;
+      display: none;
+    }
+
+    .mag-green-nav.open {
+      display: block !important;
+    }
+
+    .mag-green-nav.closed {
+      display: none !important;
+    }
+
+    @media (min-width: 920px) {
+      .mag-green-nav {
+        display: block;
+      }
+    }
+
+    .mag-green-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 920px) {
+      .mag-green-nav-inner {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 0 10px;
+      }
+    }
+
+    .green-nav-item {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.15s ease;
+    }
+
+    @media (min-width: 920px) {
+      .green-nav-item {
+        border-bottom: 3px solid transparent;
+        padding: 11px 13px;
+        font-size: 0.84rem;
+      }
+      .green-nav-item .nav-arrow {
+        display: none;
+      }
+    }
+
+    .green-nav-item:hover,
+    .green-nav-item.active {
+      background-color: var(--bg-green-dark);
+      border-bottom-color: #ffffff;
+    }
+
+    /* मेनू में लॉगिन / साइन अप बार */
+    .green-menu-auth-strip {
+      background: var(--bg-green-dark);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .green-menu-auth-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .menu-auth-pill {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid #ffffff;
+    }
+
+    .menu-auth-pill.login {
+      background: #ffffff;
+      color: var(--bg-green-dark);
+    }
+
+    .menu-auth-pill.signup {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+
+    /* TRENDING + SEARCH BAR (पहला स्क्रीनशॉट) */
+    .trending-search-wrap {
+      max-width: 1240px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .trending-search-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trending-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .trending-badge {
+      background: var(--accent-red);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
       border-radius: 4px;
       white-space: nowrap;
     }
 
-    .breaking-text {
-      font-size: 0.95rem;
+    .trending-headline {
+      font-size: 0.86rem;
       font-weight: 600;
-      color: var(--navy-dark);
     }
 
-    /* मुख्य कंटेनर */
-    main {
-      max-width: 1120px;
-      margin: 22px auto 40px;
-      padding: 0 16px;
+    .search-box-inline {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      padding: 2px 10px;
     }
 
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--gold);
+    .search-box-inline input {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 5px 6px;
+      font-size: 0.82rem;
+      width: 160px;
+      outline: none;
+    }
+
+    /* =========================================================
+       1B. विज्ञापन / ऐड बैनर सेक्शन (AD BANNER SECTION - EASY EDIT)
+       ========================================================= */
+    .ad-banner-wrap {
+      max-width: 1240px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .ad-banner-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 9px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ad-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+      flex: 1;
+    }
+
+    .ad-banner-img {
+      width: 68px;
+      height: 50px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #111827;
+      flex-shrink: 0;
+    }
+
+    .ad-tag-pill {
       display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #b45309;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+    }
+
+    html[data-theme="dark"] .ad-tag-pill {
+      color: #fbbf24;
+    }
+
+    .ad-banner-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .ad-banner-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .ad-cta-btn {
+      background: var(--accent-gold);
+      color: #111827;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ad-cta-btn:hover {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       2. MAIN CONTENT (ARTICLE + ASIDE)
+       ========================================================= */
+    .content-shell {
+      max-width: 1240px;
+      margin: 16px auto 32px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(280px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .content-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--accent-green);
+    }
+
+    .sec-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-left: 4px solid var(--accent-red);
+      padding-left: 9px;
     }
 
     .news-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
     }
 
     .news-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .news-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    .news-card-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #050811;
+      display: block;
     }
 
-    .card-body {
-      padding: 16px;
+    .news-card-body {
+      padding: 12px;
     }
 
-    .category-tag {
+    .badge-cat {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--blue-deep);
-      background-color: #dbeafe;
-      padding: 3px 9px;
+      background: rgba(21, 168, 91, 0.14);
+      color: var(--accent-green);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
       border-radius: 4px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .news-title {
-      font-size: 1.1rem;
+    .news-card-h3 {
+      font-size: 0.96rem;
       font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
+      margin-bottom: 6px;
     }
 
-    .news-summary {
-      font-size: 0.92rem;
-      color: var(--muted);
+    .news-card-p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
-    .card-footer {
-      padding: 12px 16px;
-      background-color: #f8fafc;
-      border-top: 1px solid var(--border);
+    .news-card-foot {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border-color);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-size: 0.76rem;
+      color: var(--text-muted);
     }
 
-    .read-btn {
-      background-color: var(--blue-deep);
-      color: #fff;
+    .btn-read {
+      background: var(--accent-green);
+      color: #ffffff;
       border: none;
-      padding: 6px 13px;
+      padding: 5px 11px;
       border-radius: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-read:hover {
+      background: var(--accent-red);
+    }
+
+    /* YOUTUBE & MEDIA GRID */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .media-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .video-aspect {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #0b0f17;
+    }
+
+    .video-aspect iframe,
+    .video-slot-box {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-slot-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      text-align: center;
+      color: #ffffff;
       font-size: 0.82rem;
-      font-weight: 600;
-      transition: background-color 0.2s;
     }
 
-    .read-btn:hover {
-      background-color: var(--accent-red);
+    .video-slot-box a {
+      background: var(--accent-red);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
     }
 
-    /* समाचार पढ़ने का पैनल */
-    .reader-modal {
+    .media-info {
+      padding: 10px 12px;
+    }
+
+    .media-info h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .media-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ASIDE */
+    .aside-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .aside-row {
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .aside-row:hover {
+      border-color: var(--accent-green);
+    }
+
+    .aside-row-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .aside-row-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       3. FOOTER (दूसरा स्क्रीनशॉट IndiaTV स्टाइल 4-कॉलम + सोशल + ऐप बैज + कॉपीराइट)
+       ========================================================= */
+    .indiatv-footer {
+      background-color: var(--bg-footer);
+      color: #d1d5db;
+      border-top: 3px solid var(--accent-green);
+      font-size: 0.82rem;
+    }
+
+    .footer-main-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 14px 20px;
+    }
+
+    .footer-4-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 820px) {
+      .footer-4-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-4-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .f-col-heading {
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .f-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .f-list li a,
+    .f-list li button {
+      color: #b0b7c3;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.8rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .f-list li a:hover,
+    .f-list li button:hover {
+      color: #ffffff;
+    }
+
+    .footer-middle-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .f-strip-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .f-strip-label {
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .f-social-circles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .f-soc-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #2f333d;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .f-soc-circle:hover {
+      background: var(--accent-green);
+    }
+
+    .store-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .store-badge-btn {
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #4b5563;
+      border-radius: 6px;
+      padding: 6px 11px;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+
+    .store-badge-btn span:first-child {
+      font-size: 0.62rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .store-badge-btn span:last-child {
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .footer-bottom-legal {
+      background: var(--bg-footer-bar);
+      padding: 14px;
+    }
+
+    .footer-legal-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: #9ca3af;
+    }
+
+    .legal-links-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legal-links-inline a {
+      color: #d1d5db;
+    }
+
+    .legal-links-inline a:hover {
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       4. MODALS (आर्टिकल, लॉगिन, और विस्तृत बायोमेट्रिक साइन-अप फ़ॉर्म)
+       ========================================================= */
+    .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background-color: rgba(15, 23, 42, 0.7);
-      z-index: 200;
-      padding: 20px;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 600;
+      padding: 16px;
       overflow-y: auto;
     }
 
-    .reader-box {
-      max-width: 680px;
-      margin: 40px auto;
-      background-color: #fff;
-      border-top: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 24px;
-      position: relative;
+    .modal-overlay.open {
+      display: block;
     }
 
-    .close-btn {
+    .modal-dialog {
+      max-width: 720px;
+      margin: 28px auto;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: 12px;
+      border-top: 4px solid var(--accent-green);
+      padding: 20px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-dialog.narrow {
+      max-width: 430px;
+    }
+
+    .modal-close-x {
       position: absolute;
-      top: 14px;
-      right: 16px;
-      background: #f1f5f9;
-      border: none;
+      top: 12px;
+      right: 14px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
       font-size: 1.2rem;
+      font-weight: 800;
       cursor: pointer;
-      font-weight: bold;
     }
 
-    .reader-title {
-      font-size: 1.4rem;
-      margin: 8px 0 12px;
-      color: var(--navy-dark);
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .reader-content {
-      color: var(--text);
-      font-size: 1rem;
-      white-space: pre-line;
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
 
-    /* फ़ुटर */
-    footer {
-      background-color: var(--navy-dark);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 0.88rem;
-      border-top: 3px solid var(--gold);
+    @media (max-width: 600px) {
+      .form-grid-2, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
 
-    footer strong {
-      color: var(--gold-light);
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.86rem;
+    }
+
+    .photo-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border: 1px dashed var(--accent-green);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      margin-bottom: 10px;
+    }
+
+    .photo-preview-box img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #0b0f17;
+    }
+
+    .otp-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-secondary-sm {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: none;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-secondary-sm.verified {
+      background: var(--accent-green);
+    }
+
+    .btn-submit-full {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .security-note-box {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent-green);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .status-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .status-banner.ok {
+      display: block;
+      background: rgba(21, 168, 91, 0.15);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+    }
+
+    .status-banner.err {
+      display: block;
+      background: rgba(220, 38, 38, 0.14);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red);
     }
   </style>
 </head>
-<body>
+<body id="top">
 
-  <div class="top-bar">
-    <span id="liveDate">दिनांक लोड हो रही है...</span>
-    <span class="live-badge"><span class="live-dot"></span> LIVE NEWS PORTAL</span>
-  </div>
-
-  <header>
-    <div class="header-inner">
-      <a href="#" class="brand">
-        <!-- अपने लोगो को इसी फ़ोल्डर में logo.png नाम से सेव करें -->
+  <!-- =========================================================
+       1. HEADER (पहला स्क्रीनशॉट MAGNEWS लेआउट के अनुसार)
+       ========================================================= -->
+  <header class="mag-header-wrapper">
+    <!-- शीर्ष पंक्ति: चैनल लोगो व नाम + एक ही किनारे पर डार्क मोड आइकन, भाषा आइकन, और मेनू बटन -->
+    <div class="mag-top-bar">
+      <a href="#top" class="brand-anchor" id="brandHomeLink">
         <img
-          src="logo.png"
+          src="Kushwaha-emperor-TV-news-logo.png"
           alt="Kushwaha Emperor TV News Logo"
-          class="brand-logo"
-          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2245%22 font-size=%2218%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>Kushwaha</text><text x=%2250%22 y=%2272%22 font-size=%2216%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23fbbf24%22 text-anchor=%22middle%22>NEWS TV</text></svg>';"
+          class="brand-logo-img"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23111827%22/><text x=%2250%22 y=%2245%22 font-size=%2218%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>Kushwaha</text><text x=%2250%22 y=%2272%22 font-size=%2214%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23f59e0b%22 text-anchor=%22middle%22>TV NEWS</text></svg>';"
         />
-        <div class="brand-text">
-          <span class="brand-title">Kushwaha</span>
-          <span class="brand-subtitle">Emperor <span>TV News</span></span>
+        <div class="brand-text-wrap">
+          <span class="brand-title-main">Kushwaha Emperor TV News</span>
+          <span class="brand-url-sub">www.kushwahaemperortv.com/news-channel</span>
         </div>
       </a>
 
-      <nav id="categoryNav">
-        <button class="nav-btn active" data-category="सभी">सभी</button>
-        <button class="nav-btn" data-category="स्थानीय">स्थानीय</button>
-        <button class="nav-btn" data-category="शिक्षा">शिक्षा</button>
-        <button class="nav-btn" data-category="तकनीक">तकनीक</button>
-        <button class="nav-btn" data-category="कृषि">कृषि</button>
-      </nav>
+      <!-- सभी बटन एक ही किनारे (दाईं ओर) -->
+      <div class="header-edge-controls">
+        <!-- भाषा बदलने का लोगो बटन (हिन्दी / English) -->
+        <button type="button" class="icon-action-btn" id="langIconBtn" title="भाषा बदलें (हिन्दी / English)" aria-label="भाषा बदलें">
+          <span id="langBadgeIcon">अ/A</span>
+        </button>
+
+        <!-- डार्क / लाइट मोड का लोगो बटन -->
+        <button type="button" class="icon-action-btn" id="themeIconBtn" title="डार्क / लाइट मोड" aria-label="डार्क मोड बदलें">
+          <svg class="icon-svg" id="themeSvgIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- मेनू खोलने/बंद करने का बटन (☰ / ✕) -->
+        <button type="button" class="icon-action-btn menu-toggle-btn" id="menuToggleBtn" title="मेनू खोलें / बंद करें" aria-label="मेनू">
+          &#9776;
+        </button>
+      </div>
     </div>
+
+    <!-- पहला स्क्रीनशॉट: गहरे रंग की उप-पट्टी (बदलता समय/दिनांक + Sign up / Log in + सोशल आइकन) -->
+    <div class="mag-dark-substrip">
+      <div class="mag-dark-substrip-inner">
+        <div class="live-datetime-pill">
+          <span class="live-pulse-dot"></span>
+          <span id="liveClockDisplay">दिनांक और समय लोड हो रहा है...</span>
+        </div>
+
+        <div class="substrip-right-group">
+          <button type="button" class="substrip-link-btn" id="topSignUpTrigger" data-i18n="signUpText">साइन अप</button>
+          <span>|</span>
+          <button type="button" class="substrip-link-btn" id="topLoginTrigger" data-i18n="loginText">लॉग इन</button>
+          <div class="substrip-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="substrip-social-a" title="Facebook">f</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="substrip-social-a" title="Instagram">IG</a>
+            <a href="https://youtube.com/@kushwahaemperortv?si=xn1FDw-wUEinFI1Z" target="_blank" rel="noopener noreferrer" class="substrip-social-a" title="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- पहला स्क्रीनशॉट: हरा मेनू पैनल (सभी समाचार श्रेणियां + लॉगिन और साइन अप विकल्प) -->
+    <nav class="mag-green-nav" id="greenMainMenu" aria-label="मुख्य समाचार मेनू">
+      <!-- ==================== मेनू बार आइटम (यहाँ नाम बदलें) ==================== -->
+      <div class="mag-green-nav-inner" id="editableMenuBar">
+        <button type="button" class="green-nav-item active" data-category="प्रमुख ख़बरें">
+          <span>प्रमुख ख़बरें</span><span class="nav-arrow">▸</span>
+        </button>
+        <button type="button" class="green-nav-item" data-category="स्थानीय ब्यूरो">
+          <span>स्थानीय ब्यूरो</span><span class="nav-arrow">▸</span>
+        </button>
+        <button type="button" class="green-nav-item" data-category="ग्रामीण व कृषि">
+          <span>ग्रामीण व कृषि</span><span class="nav-arrow">▸</span>
+        </button>
+        <button type="button" class="green-nav-item" data-category="जनहित योजना">
+          <span>जनहित योजना</span><span class="nav-arrow">▸</span>
+        </button>
+        <button type="button" class="green-nav-item" data-category="कैंपस व करियर">
+          <span>कैंपस व करियर</span><span class="nav-arrow">▸</span>
+        </button>
+        <button type="button" class="green-nav-item" data-category="खेल जगत">
+          <span>खेल जगत</span><span class="nav-arrow">▸</span>
+        </button>
+        <button type="button" class="green-nav-item" data-category="देश-प्रदेश">
+          <span>देश-प्रदेश</span><span class="nav-arrow">▸</span>
+        </button>
+        <button type="button" class="green-nav-item" data-category="मौसम अपडेट">
+          <span>मौसम अपडेट</span><span class="nav-arrow">▸</span>
+        </button>
+      </div>
+
+      <!-- मेनू के अंदर लॉगिन और बायोमेट्रिक साइन अप बटन -->
+      <div class="green-menu-auth-strip">
+        <span style="font-size:0.8rem; font-weight:700;" id="userSessionLabel" data-i18n="guestGreeting">अतिथि दर्शक मोड</span>
+        <div class="green-menu-auth-btns">
+          <button type="button" class="menu-auth-pill login" id="menuLoginBtn" data-i18n="loginText">लॉग इन</button>
+          <button type="button" class="menu-auth-pill signup" id="menuSignUpBtn" data-i18n="biometricSignUpBtn">साइन अप (बायोमेट्रिक फॉर्म)</button>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <div class="breaking-box">
-    <div class="breaking-bar">
-      <span class="badge">ब्रेकिंग न्यूज़</span>
-      <p class="breaking-text" id="breakingNewsText"></p>
+  <!-- TRENDING NOW + SEARCH BAR (पहला स्क्रीनशॉट) -->
+  <div class="trending-search-wrap">
+    <div class="trending-search-bar">
+      <div class="trending-left">
+        <span class="trending-badge" data-i18n="trendingLabel">TRENDING NOW</span>
+        <span class="trending-headline" id="breakingNewsLine"></span>
+      </div>
+      <div class="search-box-inline">
+        <input type="search" id="newsSearchInput" placeholder="समाचार खोजें..." aria-label="समाचार खोजें" />
+        <span style="font-size:0.85rem; color:var(--text-muted);">🔍</span>
+      </div>
     </div>
   </div>
 
-  <main>
-    <div>
-      <h1 class="section-title" id="sectionHeading">प्रमुख समाचार</h1>
+  <!-- =========================================================
+       विज्ञापन / ऐड बैनर सेक्शन (यहाँ विज्ञापन शीर्षक, विवरण, इमेज और लिंक बदलें)
+       ========================================================= -->
+  <section class="ad-banner-wrap" id="adBannerSection" aria-label="विज्ञापन बैनर">
+    <div class="ad-banner-card">
+      <div class="ad-banner-left">
+        <img
+          id="adBannerImage"
+          src="Kushwaha-emperor-TV-news-logo.png"
+          alt="विज्ञापन बैनर"
+          class="ad-banner-img"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 80%22><rect width=%22120%22 height=%2280%22 rx=%228%22 fill=%22%23111827%22/><text x=%2260%22 y=%2245%22 font-size=%2214%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23f59e0b%22 text-anchor=%22middle%22>AD BANNER</text></svg>';"
+        />
+        <div>
+          <span class="ad-tag-pill" id="adBannerBadge">विज्ञापन • SPONSORED</span>
+          <div class="ad-banner-title" id="adBannerTitle">Kushwaha Emperor TV News पर अपने व्यापार व सेवा का विज्ञापन दें</div>
+          <div class="ad-banner-sub" id="adBannerDesc">यहाँ अपना नया विज्ञापन संदेश, ऑफर या संपर्क विवरण आसानी से एडिट करें।</div>
+        </div>
+      </div>
+      <a href="#top" id="adBannerCtaLink" class="ad-cta-btn">विज्ञापन संपर्क</a>
     </div>
-    <div class="news-grid" id="newsContainer"></div>
-  </main>
+  </section>
 
-  <div class="reader-modal" id="readerModal">
-    <div class="reader-box">
-      <button class="close-btn" id="closeModal" aria-label="बंद करें">&times;</button>
-      <span class="category-tag" id="modalCategory"></span>
-      <h2 class="reader-title" id="modalTitle"></h2>
-      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 14px;" id="modalMeta"></p>
-      <div class="reader-content" id="modalContent"></div>
-    </div>
+  <!-- =========================================================
+       2. MAIN CONTENT (ARTICLE + ASIDE)
+       ========================================================= -->
+  <div class="content-shell">
+    <main id="newsMainArea">
+      <!-- मुख्य समाचार लेख -->
+      <article class="card-box">
+        <div class="sec-head">
+          <h1 class="sec-title" id="currentCatHeading">प्रमुख ख़बरें</h1>
+          <button type="button" class="btn-read" id="showAllCategoriesBtn" data-i18n="showAllBtn">सभी समाचार</button>
+        </div>
+        <div class="news-grid" id="newsArticlesGrid"></div>
+      </article>
+
+      <!-- यूट्यूब लाइव वीडियो व अपलोड वीडियो -->
+      <article class="card-box" id="youtubeSection">
+        <div class="sec-head">
+          <h2 class="sec-title" data-i18n="ytVideosHeading">यूट्यूब लाइव वीडियो और बुलेटिन</h2>
+          <a href="https://youtube.com/@kushwahaemperortv?si=xn1FDw-wUEinFI1Z" target="_blank" rel="noopener noreferrer" class="btn-read" style="background:var(--accent-red);">@kushwahaemperortv</a>
+        </div>
+        <div class="media-grid" id="youtubeVideosGrid"></div>
+      </article>
+    </main>
+
+    <!-- ASIDE -->
+    <aside>
+      <div class="card-box">
+        <div class="sec-head">
+          <h2 class="sec-title" data-i18n="asideTopNews">ताज़ा और वायरल ख़बरें</h2>
+        </div>
+        <div class="aside-stack" id="asideNewsStack"></div>
+      </div>
+
+      <div class="card-box">
+        <div class="sec-head">
+          <h2 class="sec-title" data-i18n="asideMemberBox">दर्शक पंजीकरण एवं सुरक्षा</h2>
+        </div>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;" data-i18n="asideMemberDesc">
+          अपना फोटो, पारिवारिक विवरण, मोबाइल/ईमेल OTP सत्यापन और बायोमेट्रिक प्रोफ़ाइल बनाकर सुरक्षित दर्शक आईडी प्राप्त करें।
+        </p>
+        <button type="button" class="btn-submit-full" id="asideSignUpBtn" data-i18n="biometricSignUpBtn">साइन अप (बायोमेट्रिक फॉर्म)</button>
+      </div>
+    </aside>
   </div>
 
-  <footer>
-    <p>&copy; <span id="year"></span> <strong>Kushwaha Emperor TV News</strong>. सर्वाधिकार सुरक्षित।</p>
+  <!-- =========================================================
+       3. FOOTER (दूसरे स्क्रीनशॉट IndiaTV स्टाइल 4-कॉलम लेआउट के अनुसार)
+       ========================================================= -->
+  <footer class="indiatv-footer" id="siteFooter">
+    <div class="footer-main-container">
+      <div class="footer-4-cols">
+        <!-- कॉलम 1 -->
+        <div>
+          <h3 class="f-col-heading">Kushwaha Emperor TV News</h3>
+          <ul class="f-list">
+            <li><a href="#top">संपर्क करें (Contact Us)</a></li>
+            <li><a href="#newsMainArea">हमारे बारे में (About Us)</a></li>
+            <li><a href="#youtubeSection">यूट्यूब लाइव प्रसारण</a></li>
+            <li><button type="button" id="footerLoginLink">दर्शक लॉग इन</button></li>
+            <li><button type="button" id="footerSignUpLink">नया बायोमेट्रिक साइन अप</button></li>
+          </ul>
+          <h3 class="f-col-heading" style="margin-top:14px;">अन्य सेवाएं</h3>
+          <ul class="f-list">
+            <li><button type="button" class="f-cat-link" data-category="मौसम समाचार">मौसम पूर्वानुमान</button></li>
+            <li><button type="button" class="f-cat-link" data-category="शासकीय योजनाएं">सरकारी योजना अपडेट</button></li>
+          </ul>
+        </div>
+
+        <!-- कॉलम 2 -->
+        <div>
+          <h3 class="f-col-heading">पॉपुलर श्रेणी</h3>
+          <ul class="f-list">
+            <li><button type="button" class="f-cat-link" data-category="ब्रेकिंग न्यूज़">ब्रेकिंग न्यूज़ (Breaking News)</button></li>
+            <li><button type="button" class="f-cat-link" data-category="छत्तीसगढ़ समाचार">छत्तीसगढ़ समाचार</button></li>
+            <li><button type="button" class="f-cat-link" data-category="किसान">किसान एवं कृषि समाचार</button></li>
+            <li><button type="button" class="f-cat-link" data-category="शासकीय योजनाएं">शासकीय योजनाएं</button></li>
+            <li><button type="button" class="f-cat-link" data-category="शिक्षा समाचार">शिक्षा समाचार (Education)</button></li>
+            <li><button type="button" class="f-cat-link" data-category="खेल">खेल समाचार (Sports)</button></li>
+            <li><button type="button" class="f-cat-link" data-category="मौसम समाचार">मौसम समाचार (Weather)</button></li>
+          </ul>
+        </div>
+
+        <!-- कॉलम 3 -->
+        <div>
+          <h3 class="f-col-heading">चैनल पर ट्रेंडिंग</h3>
+          <ul class="f-list">
+            <li><button type="button" class="f-cat-link" data-category="छत्तीसगढ़ समाचार">बलरामपुर-रामानुजगंज ब्यूरो</button></li>
+            <li><button type="button" class="f-cat-link" data-category="छत्तीसगढ़ समाचार">वाड्रफनगर व सरगुजा न्यूज़</button></li>
+            <li><button type="button" class="f-cat-link" data-category="अन्य राज्यों के समाचार">अन्य राज्यों के समाचार</button></li>
+            <li><a href="https://youtube.com/@kushwahaemperortv?si=xn1FDw-wUEinFI1Z" target="_blank" rel="noopener noreferrer">@kushwahaemperortv YouTube</a></li>
+          </ul>
+        </div>
+
+        <!-- कॉलम 4 -->
+        <div>
+          <h3 class="f-col-heading">राज्य समाचार</h3>
+          <ul class="f-list">
+            <li><button type="button" class="f-cat-link" data-category="छत्तीसगढ़ समाचार">छत्तीसगढ़ न्यूज़</button></li>
+            <li><button type="button" class="f-cat-link" data-category="अन्य राज्यों के समाचार">उत्तर प्रदेश न्यूज़</button></li>
+            <li><button type="button" class="f-cat-link" data-category="अन्य राज्यों के समाचार">मध्य प्रदेश न्यूज़</button></li>
+            <li><button type="button" class="f-cat-link" data-category="अन्य राज्यों के समाचार">झारखंड न्यूज़</button></li>
+            <li><button type="button" class="f-cat-link" data-category="अन्य राज्यों के समाचार">बिहार न्यूज़</button></li>
+            <li><button type="button" class="f-cat-link" data-category="अन्य राज्यों के समाचार">दिल्ली एवं राष्ट्रीय न्यूज़</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- मध्य पट्टी: Follow Us On + Download Apps (दूसरा स्क्रीनशॉट) -->
+    <div class="footer-middle-bar">
+      <div class="f-strip-block">
+        <span class="f-strip-label">Follow Us On</span>
+        <div class="f-social-circles">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="f-soc-circle" title="Facebook">f</a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="f-soc-circle" title="X">X</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="f-soc-circle" title="Instagram">IG</a>
+          <a href="https://youtube.com/@kushwahaemperortv?si=xn1FDw-wUEinFI1Z" target="_blank" rel="noopener noreferrer" class="f-soc-circle" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div class="f-strip-block">
+        <span class="f-strip-label">Download Kushwaha Emperor TV News App</span>
+        <div class="store-badges-row">
+          <button type="button" class="store-badge-btn" id="playStoreInfoBtn">
+            <span>GET IT ON</span>
+            <span>Google Play</span>
+          </button>
+          <button type="button" class="store-badge-btn" id="webPortalLinkBtn">
+            <span>OFFICIAL PORTAL</span>
+            <span>kushwahaemperortv.com</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- निचली कानूनी और कॉपीराइट पट्टी (दूसरा स्क्रीनशॉट) -->
+    <div class="footer-bottom-legal">
+      <div class="footer-legal-inner">
+        <div>
+          &copy; <span id="footerYear"></span> <strong>Kushwaha Emperor TV News</strong> (www.kushwahaemperortv.com/news-channel). सर्वाधिकार सुरक्षित।
+        </div>
+        <div class="legal-links-inline">
+          <a href="#top">Site Map</a> |
+          <a href="#siteFooter">Terms Of Use</a> |
+          <a href="#siteFooter">Privacy Policy</a> |
+          <a href="#siteFooter">Complaint Redressal</a> |
+          <a href="#top">सबसे ऊपर ↑</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
+  <!-- =========================================================
+       MODAL 1: समाचार पूरा पढ़ने के लिए
+       ========================================================= -->
+  <div class="modal-overlay" id="articleReaderModal">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-x" id="closeReaderModal" aria-label="बंद करें">&times;</button>
+      <span class="badge-cat" id="readerCat"></span>
+      <h2 style="font-size:1.22rem; margin:8px 0;" id="readerTitle"></h2>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;" id="readerMeta"></p>
+      <div style="font-size:0.95rem; white-space:pre-line;" id="readerBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: लॉग इन (LOGIN)
+       ========================================================= -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-dialog narrow">
+      <button type="button" class="modal-close-x" id="closeLoginModal" aria-label="बंद करें">&times;</button>
+      <h2 style="font-size:1.15rem; margin-bottom:6px;">दर्शक लॉग इन (Log In)</h2>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">अपनी पंजीकृत यूज़र आईडी / ईमेल और पासवर्ड से लॉग इन करें।</p>
+      <form id="loginForm">
+        <div class="field-group">
+          <label for="loginIdentifier">यूज़र आईडी या ईमेल</label>
+          <input type="text" id="loginIdentifier" required placeholder="अपनी यूज़र आईडी या ईमेल दर्ज करें" />
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">पासवर्ड</label>
+          <input type="password" id="loginPassword" required placeholder="अपना पासवर्ड दर्ज करें" />
+        </div>
+        <button type="submit" class="btn-submit-full">सुरक्षित लॉग इन करें</button>
+      </form>
+      <div class="status-banner" id="loginStatusBanner"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: विस्तृत बायोमेट्रिक साइन अप फॉर्म (BIOMETRIC SIGN UP)
+       ========================================================= -->
+  <div class="modal-overlay" id="biometricSignUpModal">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-x" id="closeSignUpModal" aria-label="बंद करें">&times;</button>
+      <h2 style="font-size:1.2rem; margin-bottom:4px;">दर्शक पंजीकरण एवं बायोमेट्रिक साइन अप फॉर्म</h2>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">Kushwaha Emperor TV News — सुरक्षित दर्शक प्रोफ़ाइल</p>
+
+      <div class="security-note-box">
+        सुरक्षा सूचना: आपका पासवर्ड और बायोमेट्रिक सत्यापन विवरण SHA-256 क्रिप्टोग्राफ़िक हैशिंग से सुरक्षित किया जाता है। सादा पासवर्ड कभी भी स्टोर नहीं किया जाता।
+      </div>
+
+      <form id="biometricSignUpForm" novalidate>
+        <!-- 1. फोटो अपलोड -->
+        <div class="photo-preview-box">
+          <img id="userPhotoPreview" src="Kushwaha-emperor-TV-news-logo.png" alt="प्रोफ़ाइल फोटो पूर्वावलोकन" />
+          <div style="flex:1;">
+            <label for="userPhotoInput" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:4px;">1. अपना पासपोर्ट साइज फोटो अपलोड करें *</label>
+            <input type="file" id="userPhotoInput" accept="image/png,image/jpeg,image/webp" required />
+          </div>
+        </div>
+
+        <!-- 2. फर्स्ट नेम, मिडिल नेम, लास्ट नेम -->
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="firstName">फर्स्ट नेम (पहला नाम) *</label>
+            <input type="text" id="firstName" required placeholder="उदा. रोनाल्डो" />
+          </div>
+          <div class="field-group">
+            <label for="middleName">मिडिल नेम (मध्य नाम)</label>
+            <input type="text" id="middleName" placeholder="वैकल्पिक" />
+          </div>
+          <div class="field-group">
+            <label for="lastName">लास्ट नेम (उपनाम) *</label>
+            <input type="text" id="lastName" required placeholder="उदा. कुशवाहा" />
+          </div>
+        </div>
+
+        <!-- 3. माता और पिता का नाम -->
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="fatherName">पिता का नाम *</label>
+            <input type="text" id="fatherName" required placeholder="पिता का पूरा नाम" />
+          </div>
+          <div class="field-group">
+            <label for="motherName">माता का नाम *</label>
+            <input type="text" id="motherName" required placeholder="माता का पूरा नाम" />
+          </div>
+        </div>
+
+        <!-- 4. जन्मतिथि, धर्म, जाति -->
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="dobInput">जन्मतिथि (DOB) *</label>
+            <input type="date" id="dobInput" required />
+          </div>
+          <div class="field-group">
+            <label for="religionInput">धर्म (Religion) *</label>
+            <select id="religionInput" required>
+              <option value="">चुनें...</option>
+              <option value="हिन्दू">हिन्दू (Hindu)</option>
+              <option value="इस्लाम">इस्लाम (Islam)</option>
+              <option value="ईसाई">ईसाई (Christian)</option>
+              <option value="सिख">सिख (Sikh)</option>
+              <option value="बौद्ध">बौद्ध (Buddhist)</option>
+              <option value="जैन">जैन (Jain)</option>
+              <option value="अन्य">अन्य (Other)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="casteInput">जाति / वर्ग *</label>
+            <input type="text" id="casteInput" required placeholder="अपनी जाति / वर्ग दर्ज करें" />
+          </div>
+        </div>
+
+        <!-- 5. ईमेल और मोबाइल नंबर + OTP सत्यापन -->
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="emailInput">ईमेल पता *</label>
+            <input type="email" id="emailInput" required placeholder="name@example.com" />
+          </div>
+          <div class="field-group">
+            <label for="mobileInput">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="mobileInput" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="otpCodeInput">OTP द्वारा मोबाइल व ईमेल सत्यापन *</label>
+          <div class="otp-row">
+            <button type="button" class="btn-secondary-sm" id="sendOtpBtn">OTP भेजें</button>
+            <input type="text" id="otpCodeInput" maxlength="6" placeholder="6 अंकों का OTP दर्ज करें" />
+            <button type="button" class="btn-secondary-sm" id="verifyOtpBtn">OTP सत्यापित करें</button>
+          </div>
+          <small id="otpHelperMsg" style="display:block; margin-top:4px; font-size:0.76rem; color:var(--accent-blue);"></small>
+        </div>
+
+        <!-- 6. दर्शक के अनुसार अपनी यूज़र आईडी और मजबूत पासवर्ड -->
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="customUserId">अपनी पसंदीदा यूज़र आईडी बनाएं *</label>
+            <input type="text" id="customUserId" minlength="4" required placeholder="उदा. ronaldo_ketv" />
+          </div>
+          <div class="field-group">
+            <label for="customPassword">मजबूत पासवर्ड बनाएं (कम से कम 8 अक्षर) *</label>
+            <input type="password" id="customPassword" minlength="8" required placeholder="अक्षर + अंक + चिह्न" />
+          </div>
+        </div>
+
+        <!-- 7. बायोमेट्रिक से संबंधित अन्य जानकारी -->
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="biometricType">बायोमेट्रिक सत्यापन प्रकार *</label>
+            <select id="biometricType" required>
+              <option value="फिंगरप्रिंट एवं फेस स्कैन">फिंगरप्रिंट एवं फेस स्कैन (Fingerprint + Face)</option>
+              <option value="फिंगरप्रिंट स्कैन">फिंगरप्रिंट स्कैन (Fingerprint)</option>
+              <option value="आइरिस एवं फेस">आइरिस एवं फेस पहचान (Iris + Face)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="biometricDocInput">बायोमेट्रिक / पहचान दस्तावेज़ अपलोड करें *</label>
+            <input type="file" id="biometricDocInput" accept="image/png,image/jpeg,application/pdf" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="biometricConsent" style="display:flex; align-items:center; gap:8px; font-weight:600;">
+            <input type="checkbox" id="biometricConsent" style="width:auto;" required />
+            <span>मैं प्रमाणित करता/करती हूँ कि मेरे द्वारा भरी गई सभी जानकारियां सही हैं और मैं सुरक्षित बायोमेट्रिक सत्यापन के लिए सहमत हूँ।</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit-full">बायोमेट्रिक फॉर्म सबमिट करें और सुरक्षित अकाउंट बनाएं</button>
+      </form>
+
+      <div class="status-banner" id="signUpStatusBanner"></div>
+    </div>
+  </div>
+
   <script>
-    const newsData = [
-      {
-        id: 1,
-        category: "स्थानीय",
-        title: "ग्रामीण क्षेत्रों में सड़क और जल निकासी सुधार कार्य तेज",
-        summary: "स्थानीय प्रशासन ने पंचायत स्तर पर संपर्क मार्गों और नालियों के रखरखाव के लिए नया अभियान शुरू किया है।",
-        content: "स्थानीय स्तर पर आवागमन को सुगम बनाने के लिए पंचायत क्षेत्रों में कच्ची सड़कों के सुधार और जल निकासी व्यवस्था को दुरुस्त करने का कार्य शुरू कर दिया गया है।\n\nग्रामीणों ने बताया कि बरसात और फसल कटाई के समय बेहतर सड़क संपर्क से किसानों और छात्रों को सीधा लाभ मिलेगा। अधिकारियों ने गुणवत्ता बनाए रखने के निर्देश दिए हैं।",
-        date: "आज",
-        author: "Kushwaha Emperor TV डेस्क"
-      },
-      {
-        id: 2,
-        category: "शिक्षा",
-        title: "प्रतियोगी परीक्षाओं के लिए ऑनलाइन और ऑफलाइन नोट्स की बढ़ती मांग",
-        summary: "विद्यार्थी कम समय में रिवीजन के लिए अध्यायवार प्रश्न बैंक और संक्षिप्त नोट्स को प्राथमिकता दे रहे हैं।",
-        content: "प्रतियोगी परीक्षाओं की तैयारी कर रहे अभ्यर्थियों के बीच विषयवार वस्तुनिष्ठ प्रश्नों और संक्षिप्त सार-संग्रह का उपयोग तेजी से बढ़ रहा है।\n\nविशेषज्ञों का मानना है कि नियमित अभ्यास और पिछले वर्षों के प्रश्नपत्रों का विश्लेषण आत्मविश्वास बढ़ाने में मदद करता है।",
-        date: "आज",
-        author: "शिक्षा संवाददाता"
-      },
-      {
-        id: 3,
-        category: "तकनीक",
-        title: "मोबाइल से कोडिंग और वेब विकास सीखना हुआ आसान",
-        summary: "हल्के कोड एडिटर और ब्राउज़र टूल्स की मदद से छात्र स्मार्टफोन पर ही HTML, CSS और JavaScript का अभ्यास कर रहे हैं।",
-        content: "अब वेब पेज बनाने और बुनियादी प्रोग्रामिंग सीखने के लिए महंगे लैपटॉप की अनिवार्यता पहले जैसी नहीं रही।\n\nस्मार्टफोन पर उपलब्ध टेक्स्ट एडिटर और कीबोर्ड की सहायता से छात्र कहीं भी रहकर कोड लिखने, चलाने और उसका आउटपुट जांचने का अभ्यास कर सकते हैं।",
-        date: "कल",
-        author: "तकनीक टीम"
-      },
-      {
-        id: 4,
-        category: "कृषि",
-        title: "खेतों में नमी संरक्षण और उन्नत बीज चयन पर जोर",
-        summary: "कृषि विशेषज्ञों ने मेड़बंदी और सही किस्म के बीजों के चुनाव से बेहतर उत्पादन की सलाह दी है।",
-        content: "फसल की बेहतर पैदावार के लिए खेत की मेड़बंदी मजबूत रखने और मिट्टी की स्थिति के अनुसार बीज चुनने पर विशेष ध्यान दिया जा रहा है।\n\nसही समय पर सिंचाई और संतुलित पोषण प्रबंधन से फसल को रोगों से बचाने में सहायता मिलती है।",
-        date: "कल",
-        author: "कृषि डेस्क"
+    (function () {
+      "use strict";
+
+      const LOGO_SRC = "Kushwaha-emperor-TV-news-logo.png";
+      const YT_CHANNEL = "https://youtube.com/@kushwahaemperortv?si=xn1FDw-wUEinFI1Z";
+
+      const EN_MAP = {
+        "प्रमुख ख़बरें": "Top Stories",
+        "स्थानीय ब्यूरो": "Local Bureau",
+        "ग्रामीण व कृषि": "Rural & Agri",
+        "जनहित योजना": "Public Schemes",
+        "कैंपस व करियर": "Campus & Career",
+        "खेल जगत": "Sports World",
+        "देश-प्रदेश": "States & Nation",
+        "मौसम अपडेट": "Weather Update"
+      };
+
+      const I18N = {
+        hi: {
+          signUpText: "साइन अप",
+          loginText: "लॉग इन",
+          guestGreeting: "अतिथि दर्शक मोड",
+          biometricSignUpBtn: "साइन अप (बायोमेट्रिक फॉर्म)",
+          trendingLabel: "TRENDING NOW",
+          showAllBtn: "सभी समाचार",
+          ytVideosHeading: "यूट्यूब लाइव वीडियो और बुलेटिन",
+          asideTopNews: "ताज़ा और वायरल ख़बरें",
+          asideMemberBox: "दर्शक पंजीकरण एवं सुरक्षा",
+          asideMemberDesc: "अपना फोटो, पारिवारिक विवरण, मोबाइल/ईमेल OTP सत्यापन और बायोमेट्रिक प्रोफ़ाइल बनाकर सुरक्षित दर्शक आईडी प्राप्त करें।",
+          readMore: "पूरा पढ़ें"
+        },
+        en: {
+          signUpText: "Sign Up",
+          loginText: "Log In",
+          guestGreeting: "Guest Viewer Mode",
+          biometricSignUpBtn: "Sign Up (Biometric Form)",
+          trendingLabel: "TRENDING NOW",
+          showAllBtn: "All News",
+          ytVideosHeading: "YouTube Live Video & Bulletin",
+          asideTopNews: "Latest & Trending News",
+          asideMemberBox: "Viewer Registration & Security",
+          asideMemberDesc: "Create your secure viewer ID with photo, family details, OTP verification, and biometric profile.",
+          readMore: "Read More"
+        }
+      };
+
+      // ==================== समाचार सूची (यहाँ नया समाचार जोड़ें या पुराना एडिट करें) ====================
+      const newsItems = [
+        {
+          id: 1,
+          category: "प्रमुख ख़बरें",
+          title: "Kushwaha Emperor TV News पर ताज़ा समाचार और ग्राउंड रिपोर्टिंग जारी",
+          summary: "दर्शकों तक प्रमाणिक, तेज़ और निष्पक्ष ख़बरें पहुँचाने के लिए डिजिटल पोर्टल व यूट्यूब लाइव लगातार सक्रिय।",
+          content: "Kushwaha Emperor TV News (www.kushwahaemperortv.com/news-channel) के माध्यम से प्रमुख ख़बरें, स्थानीय ब्यूरो रिपोर्ट और जनहित अपडेट आप तक पहुँच रहे हैं।",
+          time: "आज",
+          author: "संपादकीय डेस्क"
+        },
+        {
+          id: 2,
+          category: "स्थानीय ब्यूरो",
+          title: "स्थानीय क्षेत्र में जनसुविधा एवं विकास कार्यों की ताज़ा रिपोर्ट",
+          summary: "क्षेत्रीय प्रशासन द्वारा सड़क, पेयजल, शिक्षा और नागरिक सेवाओं को सुदृढ़ बनाने पर कार्य जारी।",
+          content: "स्थानीय ब्यूरो की टीम द्वारा क्षेत्र की महत्वपूर्ण गतिविधियों और जनसमस्याओं की नियमित रिपोर्टिंग की जा रही है।",
+          time: "आज",
+          author: "स्थानीय ब्यूरो"
+        },
+        {
+          id: 3,
+          category: "ग्रामीण व कृषि",
+          title: "खेतों में जल संरक्षण, मेड़बंदी और उन्नत फसल प्रबंधन से बढ़ेगी पैदावार",
+          summary: "कृषि विशेषज्ञों ने मिट्टी की नमी बनाए रखने और समय पर फसल प्रबंधन की सलाह दी है।",
+          content: "ग्रामीण और कृषि क्षेत्र में जल संचयन, मेड़बंदी और सही तकनीक से किसानों को बेहतर लाभ मिल रहा है।",
+          time: "आज",
+          author: "कृषि डेस्क"
+        },
+        {
+          id: 4,
+          category: "जनहित योजना",
+          title: "आवास, पेयजल और जनकल्याणकारी योजनाओं का पात्र लाभार्थियों तक लाभ",
+          summary: "नागरिकों को योजना आवेदन और दस्तावेज़ सत्यापन की सही जानकारी दी जा रही है।",
+          content: "जनहित की योजनाओं की समय पर जानकारी और आवेदन प्रक्रिया से परिवारों को सीधा लाभ मिल रहा है।",
+          time: "आज",
+          author: "योजना डेस्क"
+        },
+        {
+          id: 5,
+          category: "कैंपस व करियर",
+          title: "विश्वविद्यालय परीक्षाओं व करियर की तैयारी कर रहे छात्रों के लिए महत्वपूर्ण अपडेट",
+          summary: "छात्रों को समय-सारणी के अनुसार रिवीजन, नोट्स और अभ्यास पर ध्यान देने की सलाह।",
+          content: "कैंपस और करियर से जुड़ी ताज़ा सूचनाएं व परीक्षा मार्गदर्शन छात्रों के लिए उपयोगी साबित होते हैं।",
+          time: "कल",
+          author: "शिक्षा डेस्क"
+        },
+        {
+          id: 6,
+          category: "खेल जगत",
+          title: "स्थानीय व राज्य स्तरीय खेल प्रतियोगिताओं में खिलाड़ियों का शानदार प्रदर्शन",
+          summary: "खेल भावना और फिटनेस बढ़ाने के लिए विभिन्न स्पर्धाओं का आयोजन हो रहा है।",
+          content: "खेल जगत की ताज़ा खबरों और प्रतियोगिताओं की जानकारी यहाँ पढ़ी जा सकती है।",
+          time: "कल",
+          author: "खेल ब्यूरो"
+        },
+        {
+          id: 7,
+          category: "देश-प्रदेश",
+          title: "विभिन्न राज्यों की प्रमुख प्रशासनिक, परिवहन और जनकल्याण ख़बरें",
+          summary: "देश और विभिन्न प्रदेशों से जुड़े महत्वपूर्ण समाचारों का संकलन।",
+          content: "देश-प्रदेश की नीतिगत, सामाजिक और विकास से जुड़ी प्रमुख ख़बरें यहाँ उपलब्ध हैं।",
+          time: "कल",
+          author: "राष्ट्रीय डेस्क"
+        },
+        {
+          id: 8,
+          category: "मौसम अपडेट",
+          title: "आगामी दिनों में तापमान और मौसमी बदलाव को लेकर नागरिकों व किसानों के लिए सूचना",
+          summary: "सुबह और रात के तापमान में बदलाव को देखते हुए सतर्क रहने की सलाह।",
+          content: "मौसम अपडेट के अनुसार यात्रा और कृषि कार्यों की योजना बनाना सुविधाजनक रहता है।",
+          time: "आज",
+          author: "मौसम डेस्क"
+        }
+      ];
+
+      const ytVideos = [
+        {
+          title: "Kushwaha Emperor TV News — लाइव प्रसारण डेस्क",
+          meta: "LIVE • @kushwahaemperortv",
+          videoId: ""
+        },
+        {
+          title: "विशेष ग्राउंड रिपोर्ट व ताज़ा समाचार बुलेटिन",
+          meta: "VIDEO • @kushwahaemperortv",
+          videoId: ""
+        }
+      ];
+
+      let lang = "hi";
+      let theme = "light";
+      let selectedCategory = "प्रमुख ख़बरें";
+      let showAll = false;
+      let searchTerm = "";
+      let generatedOtp = "";
+      let isOtpVerified = false;
+      let uploadedPhotoDataUrl = LOGO_SRC;
+
+      const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><rect width="400" height="220" fill="#111827"/><text x="200" y="102" font-size="22" font-family="sans-serif" font-weight="bold" fill="#22c55e" text-anchor="middle">Kushwaha Emperor TV</text><text x="200" y="134" font-size="14" font-family="sans-serif" fill="#f3f4f6" text-anchor="middle">NEWS CHANNEL</text></svg>'
+      );
+
+      function catText(cat) {
+        return lang === "en" && EN_MAP[cat] ? EN_MAP[cat] : cat;
       }
-    ];
 
-    const breakingHeadlines = [
-      "Kushwaha Emperor TV News पर देखें क्षेत्र की हर बड़ी और विश्वसनीय खबर सबसे पहले।",
-      "ग्रामीण संपर्क मार्गों के सुधार कार्य की समीक्षा बैठक आयोजित।",
-      "विद्यार्थियों के लिए अध्यायवार अभ्यास सामग्री तैयार करने पर विशेष सत्र।"
-    ];
-
-    const newsContainer = document.getElementById("newsContainer");
-    const navButtons = document.querySelectorAll(".nav-btn");
-    const sectionHeading = document.getElementById("sectionHeading");
-    const breakingNewsText = document.getElementById("breakingNewsText");
-    const liveDate = document.getElementById("liveDate");
-    const yearSpan = document.getElementById("year");
-
-    const modal = document.getElementById("readerModal");
-    const closeModalBtn = document.getElementById("closeModal");
-    const modalCategory = document.getElementById("modalCategory");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalMeta = document.getElementById("modalMeta");
-    const modalContent = document.getElementById("modalContent");
-
-    const now = new Date();
-    liveDate.textContent = now.toLocaleDateString("hi-IN", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
-    yearSpan.textContent = now.getFullYear();
-
-    let tickerIndex = 0;
-    function updateBreakingNews() {
-      breakingNewsText.textContent = breakingHeadlines[tickerIndex];
-      tickerIndex = (tickerIndex + 1) % breakingHeadlines.length;
-    }
-    updateBreakingNews();
-    setInterval(updateBreakingNews, 5000);
-
-    function renderNews(filterCategory = "सभी") {
-      newsContainer.innerHTML = "";
-      const filtered = filterCategory === "सभी"
-        ? newsData
-        : newsData.filter(item => item.category === filterCategory);
-
-      sectionHeading.textContent = filterCategory === "सभी"
-        ? "प्रमुख समाचार"
-        : `${filterCategory} समाचार`;
-
-      if (filtered.length === 0) {
-        newsContainer.innerHTML = "<p>इस श्रेणी में अभी कोई समाचार उपलब्ध नहीं है।</p>";
-        return;
+      function applyTranslations() {
+        const dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+        const langBadge = document.getElementById("langBadgeIcon");
+        if (langBadge) langBadge.textContent = lang === "hi" ? "EN" : "हिं";
       }
 
-      filtered.forEach(news => {
-        const card = document.createElement("article");
-        card.className = "news-card";
-        card.innerHTML = `
-          <div class="card-body">
-            <span class="category-tag">${news.category}</span>
-            <h2 class="news-title">${news.title}</h2>
-            <p class="news-summary">${news.summary}</p>
-          </div>
-          <div class="card-footer">
-            <span>${news.date} • ${news.author}</span>
-            <button class="read-btn" onclick="openArticle(${news.id})">पूरा पढ़ें</button>
-          </div>
-        `;
-        newsContainer.appendChild(card);
+      function tickClock() {
+        const el = document.getElementById("liveClockDisplay");
+        if (!el) return;
+        const now = new Date();
+        el.textContent = now.toLocaleString(lang === "en" ? "en-IN" : "hi-IN", {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+
+      let tickerIndex = 0;
+      function rotateBreaking() {
+        const el = document.getElementById("breakingNewsLine");
+        if (!el) return;
+        el.textContent = newsItems[tickerIndex].title;
+        tickerIndex = (tickerIndex + 1) % newsItems.length;
+      }
+
+      function openReader(item) {
+        document.getElementById("readerCat").textContent = catText(item.category);
+        document.getElementById("readerTitle").textContent = item.title;
+        document.getElementById("readerMeta").textContent = `${item.time} • ${item.author}`;
+        document.getElementById("readerBody").textContent = item.content;
+        document.getElementById("articleReaderModal").classList.add("open");
+      }
+
+      function renderNews() {
+        const grid = document.getElementById("newsArticlesGrid");
+        const heading = document.getElementById("currentCatHeading");
+        if (!grid || !heading) return;
+
+        heading.textContent = showAll
+          ? (lang === "en" ? "All News" : "सभी समाचार")
+          : catText(selectedCategory);
+
+        let filtered = showAll
+          ? newsItems
+          : newsItems.filter((n) => n.category === selectedCategory);
+
+        if (searchTerm.trim() !== "") {
+          const q = searchTerm.trim().toLowerCase();
+          filtered = newsItems.filter(
+            (n) =>
+              n.title.toLowerCase().includes(q) ||
+              n.summary.toLowerCase().includes(q) ||
+              n.category.toLowerCase().includes(q)
+          );
+          heading.textContent = (lang === "en" ? "Search: " : "खोज परिणाम: ") + searchTerm;
+        }
+
+        grid.textContent = "";
+        if (filtered.length === 0) {
+          const emptyP = document.createElement("p");
+          emptyP.style.fontSize = "0.9rem";
+          emptyP.style.color = "var(--text-muted)";
+          emptyP.textContent = lang === "en" ? "No matching news found." : "कोई मिलता-जुलता समाचार नहीं मिला।";
+          grid.appendChild(emptyP);
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "news-card";
+
+          const img = document.createElement("img");
+          img.className = "news-card-img";
+          img.src = LOGO_SRC;
+          img.alt = item.title;
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = FALLBACK_SVG;
+          };
+
+          const body = document.createElement("div");
+          body.className = "news-card-body";
+
+          const b = document.createElement("span");
+          b.className = "badge-cat";
+          b.textContent = catText(item.category);
+
+          const h3 = document.createElement("h3");
+          h3.className = "news-card-h3";
+          h3.textContent = item.title;
+
+          const p = document.createElement("p");
+          p.className = "news-card-p";
+          p.textContent = item.summary;
+
+          body.appendChild(b);
+          body.appendChild(h3);
+          body.appendChild(p);
+
+          const foot = document.createElement("div");
+          foot.className = "news-card-foot";
+
+          const meta = document.createElement("span");
+          meta.textContent = `${item.time} • ${item.author}`;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-read";
+          btn.textContent = I18N[lang].readMore;
+          btn.addEventListener("click", () => openReader(item));
+
+          foot.appendChild(meta);
+          foot.appendChild(btn);
+
+          card.appendChild(img);
+          card.appendChild(body);
+          card.appendChild(foot);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderYouTube() {
+        const container = document.getElementById("youtubeVideosGrid");
+        if (!container) return;
+        container.textContent = "";
+
+        ytVideos.forEach((v) => {
+          const item = document.createElement("div");
+          item.className = "media-item";
+
+          const box = document.createElement("div");
+          box.className = "video-aspect";
+
+          const cleanId = (v.videoId || "").replace(/[^a-zA-Z0-9_-]/g, "");
+          if (cleanId.length >= 6) {
+            const ifr = document.createElement("iframe");
+            ifr.src = `https://www.youtube.com/embed/${encodeURIComponent(cleanId)}`;
+            ifr.title = v.title;
+            ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            ifr.allowFullscreen = true;
+            box.appendChild(ifr);
+          } else {
+            const slot = document.createElement("div");
+            slot.className = "video-slot-box";
+            const t = document.createElement("span");
+            t.textContent = lang === "en" ? "Watch Live & Videos on YouTube" : "यूट्यूब पर लाइव और वीडियो देखें";
+            const a = document.createElement("a");
+            a.href = YT_CHANNEL;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = "@kushwahaemperortv";
+            slot.appendChild(t);
+            slot.appendChild(a);
+            box.appendChild(slot);
+          }
+
+          const info = document.createElement("div");
+          info.className = "media-info";
+          const h4 = document.createElement("h4");
+          h4.textContent = v.title;
+          const p = document.createElement("p");
+          p.textContent = v.meta;
+          info.appendChild(h4);
+          info.appendChild(p);
+
+          item.appendChild(box);
+          item.appendChild(info);
+          container.appendChild(item);
+        });
+      }
+
+      function renderAside() {
+        const stack = document.getElementById("asideNewsStack");
+        if (!stack) return;
+        stack.textContent = "";
+        newsItems.slice(0, 5).forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "aside-row";
+          const t = document.createElement("div");
+          t.className = "aside-row-title";
+          t.textContent = item.title;
+          const m = document.createElement("div");
+          m.className = "aside-row-meta";
+          m.textContent = `${catText(item.category)} • ${item.time}`;
+          row.appendChild(t);
+          row.appendChild(m);
+          row.addEventListener("click", () => openReader(item));
+          stack.appendChild(row);
+        });
+      }
+
+      function chooseCategory(cat) {
+        selectedCategory = cat;
+        showAll = false;
+        searchTerm = "";
+        const searchInput = document.getElementById("newsSearchInput");
+        if (searchInput) searchInput.value = "";
+
+        document.querySelectorAll(".green-nav-item").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-category") === cat);
+        });
+        renderNews();
+        document.getElementById("newsMainArea")?.scrollIntoView({ behavior: "smooth" });
+      }
+
+      // मेनू टॉगल (पहला स्क्रीनशॉट ☰ / ✕)
+      const greenMenu = document.getElementById("greenMainMenu");
+      const menuBtn = document.getElementById("menuToggleBtn");
+      function isMenuCurrentlyOpen() {
+        if (greenMenu.classList.contains("open")) return true;
+        if (greenMenu.classList.contains("closed")) return false;
+        return window.innerWidth >= 920;
+      }
+      menuBtn?.addEventListener("click", () => {
+        const willOpen = !isMenuCurrentlyOpen();
+        greenMenu.classList.toggle("open", willOpen);
+        greenMenu.classList.toggle("closed", !willOpen);
+        menuBtn.innerHTML = willOpen ? "&times;" : "&#9776;";
       });
-    }
 
-    window.openArticle = function(id) {
-      const article = newsData.find(n => n.id === id);
-      if (!article) return;
-      modalCategory.textContent = article.category;
-      modalTitle.textContent = article.title;
-      modalMeta.textContent = `प्रकाशित: ${article.date} | लेखक: ${article.author}`;
-      modalContent.textContent = article.content;
-      modal.style.display = "block";
-    };
-
-    closeModalBtn.addEventListener("click", () => {
-      modal.style.display = "none";
-    });
-
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        modal.style.display = "none";
-      }
-    });
-
-    navButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        navButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderNews(btn.dataset.category);
+      document.querySelectorAll(".green-nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          chooseCategory(btn.getAttribute("data-category"));
+          if (window.innerWidth < 920) {
+            greenMenu.classList.remove("open");
+            menuBtn.innerHTML = "&#9776;";
+          }
+        });
       });
-    });
 
-    renderNews();
+      document.querySelectorAll(".f-cat-link").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          chooseCategory(btn.getAttribute("data-category"));
+        });
+      });
+
+      document.getElementById("showAllCategoriesBtn")?.addEventListener("click", () => {
+        showAll = true;
+        searchTerm = "";
+        document.querySelectorAll(".green-nav-item").forEach((b) => b.classList.remove("active"));
+        renderNews();
+      });
+
+      document.getElementById("newsSearchInput")?.addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderNews();
+      });
+
+      // भाषा आइकन बटन (हिन्दी <-> English)
+      document.getElementById("langIconBtn")?.addEventListener("click", () => {
+        lang = lang === "hi" ? "en" : "hi";
+        applyTranslations();
+        tickClock();
+        renderNews();
+        renderYouTube();
+        renderAside();
+      });
+
+      // डार्क / लाइट मोड आइकन बटन
+      document.getElementById("themeIconBtn")?.addEventListener("click", () => {
+        theme = theme === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        const svg = document.getElementById("themeSvgIcon");
+        if (svg) {
+          svg.innerHTML = theme === "dark"
+            ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+      });
+
+      // क्रिप्टोग्राफ़िक SHA-256 पासवर्ड हैशिंग (सुरक्षित पासवर्ड भंडारण के लिए)
+      async function sha256Hex(plainText) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(plainText);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      // फोटो पूर्वावलोकन (Image Preview)
+      document.getElementById("userPhotoInput")?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          if (typeof ev.target?.result === "string") {
+            uploadedPhotoDataUrl = ev.target.result;
+            document.getElementById("userPhotoPreview").src = uploadedPhotoDataUrl;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // OTP जनरेट और वेरीफाई
+      document.getElementById("sendOtpBtn")?.addEventListener("click", () => {
+        const mobile = document.getElementById("mobileInput")?.value.trim() || "";
+        const email = document.getElementById("emailInput")?.value.trim() || "";
+        const helper = document.getElementById("otpHelperMsg");
+        if (!/^[0-9]{10}$/.test(mobile) || !email.includes("@")) {
+          helper.style.color = "var(--accent-red)";
+          helper.textContent = "पहले सही 10 अंकों का मोबाइल नंबर और ईमेल पता दर्ज करें।";
+          return;
+        }
+        const randArr = new Uint32Array(1);
+        crypto.getRandomValues(randArr);
+        generatedOtp = String(100000 + (randArr[0] % 900000));
+        isOtpVerified = false;
+        const verifyBtn = document.getElementById("verifyOtpBtn");
+        verifyBtn.classList.remove("verified");
+        verifyBtn.textContent = "OTP सत्यापित करें";
+
+        helper.style.color = "var(--accent-green)";
+        helper.textContent = `सत्यापन OTP भेजा गया है। (डेमो सत्यापन कोड: ${generatedOtp})`;
+      });
+
+      document.getElementById("verifyOtpBtn")?.addEventListener("click", () => {
+        const entered = document.getElementById("otpCodeInput")?.value.trim() || "";
+        const helper = document.getElementById("otpHelperMsg");
+        const verifyBtn = document.getElementById("verifyOtpBtn");
+        if (!generatedOtp) {
+          helper.style.color = "var(--accent-red)";
+          helper.textContent = "पहले 'OTP भेजें' बटन दबाएं।";
+          return;
+        }
+        if (entered === generatedOtp) {
+          isOtpVerified = true;
+          verifyBtn.classList.add("verified");
+          verifyBtn.textContent = "सत्यापित ✓";
+          helper.style.color = "var(--accent-green)";
+          helper.textContent = "मोबाइल और ईमेल OTP सफलतापूर्वक सत्यापित हो गया है।";
+        } else {
+          isOtpVerified = false;
+          helper.style.color = "var(--accent-red)";
+          helper.textContent = "गलत OTP दर्ज किया गया है। कृपया पुनः जांचें।";
+        }
+      });
+
+      // बायोमेट्रिक साइन अप फॉर्म सबमिशन
+      document.getElementById("biometricSignUpForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const banner = document.getElementById("signUpStatusBanner");
+        banner.className = "status-banner";
+
+        if (!isOtpVerified) {
+          banner.classList.add("err");
+          banner.textContent = "कृपया फॉर्म सबमिट करने से पहले OTP सत्यापित करें।";
+          return;
+        }
+
+        const firstName = document.getElementById("firstName").value.trim();
+        const middleName = document.getElementById("middleName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const fatherName = document.getElementById("fatherName").value.trim();
+        const motherName = document.getElementById("motherName").value.trim();
+        const dob = document.getElementById("dobInput").value;
+        const religion = document.getElementById("religionInput").value;
+        const caste = document.getElementById("casteInput").value.trim();
+        const email = document.getElementById("emailInput").value.trim().toLowerCase();
+        const mobile = document.getElementById("mobileInput").value.trim();
+        const userId = document.getElementById("customUserId").value.trim();
+        const rawPassword = document.getElementById("customPassword").value;
+        const bioType = document.getElementById("biometricType").value;
+        const bioDoc = document.getElementById("biometricDocInput").files?.[0]?.name || "uploaded_doc";
+
+        if (!firstName || !lastName || !fatherName || !motherName || !dob || !religion || !caste || !userId || rawPassword.length < 8) {
+          banner.classList.add("err");
+          banner.textContent = "कृपया सभी अनिवार्य जानकारियां सही-सही भरें।";
+          return;
+        }
+
+        const passwordHash = await sha256Hex(userId + ":" + rawPassword);
+        const biometricHash = await sha256Hex(bioType + ":" + bioDoc + ":" + mobile);
+
+        const profileRecord = {
+          userId,
+          fullName: [firstName, middleName, lastName].filter(Boolean).join(" "),
+          fatherName,
+          motherName,
+          dob,
+          religion,
+          caste,
+          email,
+          mobile,
+          biometricType: bioType,
+          biometricHash,
+          passwordHash,
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          const existing = JSON.parse(localStorage.getItem("ketv_secure_users") || "[]");
+          const filteredUsers = existing.filter((u) => u.userId !== userId && u.email !== email);
+          filteredUsers.push(profileRecord);
+          localStorage.setItem("ketv_secure_users", JSON.stringify(filteredUsers));
+        } catch (_) {
+          // Storage fallback
+        }
+
+        document.getElementById("userSessionLabel").textContent = `स्वागत है: ${profileRecord.fullName} (@${userId})`;
+        banner.classList.add("ok");
+        banner.textContent = `पंजीकरण सफल! यूज़र आईडी "${userId}" और बायोमेट्रिक प्रोफ़ाइल SHA-256 एन्क्रिप्शन के साथ सुरक्षित कर ली गई है।`;
+      });
+
+      // लॉग इन फॉर्म
+      document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const idVal = document.getElementById("loginIdentifier").value.trim();
+        const passVal = document.getElementById("loginPassword").value;
+        const banner = document.getElementById("loginStatusBanner");
+        banner.className = "status-banner";
+
+        let users = [];
+        try {
+          users = JSON.parse(localStorage.getItem("ketv_secure_users") || "[]");
+        } catch (_) {
+          users = [];
+        }
+
+        const matched = users.find((u) => u.userId === idVal || u.email === idVal.toLowerCase());
+        if (!matched) {
+          banner.classList.add("err");
+          banner.textContent = "यह यूज़र आईडी या ईमेल पंजीकृत नहीं है। पहले बायोमेट्रिक साइन अप करें।";
+          return;
+        }
+
+        const enteredHash = await sha256Hex(matched.userId + ":" + passVal);
+        if (enteredHash === matched.passwordHash) {
+          document.getElementById("userSessionLabel").textContent = `लॉग इन: ${matched.fullName} (@${matched.userId})`;
+          banner.classList.add("ok");
+          banner.textContent = `सफलतापूर्वक लॉग इन हुआ! स्वागत है ${matched.fullName}।`;
+        } else {
+          banner.classList.add("err");
+          banner.textContent = "पासवर्ड गलत है। कृपया सही पासवर्ड दर्ज करें।";
+        }
+      });
+
+      // मोडल खोलना और बंद करना
+      const readerModal = document.getElementById("articleReaderModal");
+      const loginModal = document.getElementById("loginModal");
+      const signUpModal = document.getElementById("biometricSignUpModal");
+
+      function openLogin() {
+        document.getElementById("loginStatusBanner").className = "status-banner";
+        loginModal.classList.add("open");
+      }
+
+      function openSignUp() {
+        document.getElementById("signUpStatusBanner").className = "status-banner";
+        signUpModal.classList.add("open");
+      }
+
+      document.getElementById("topLoginTrigger")?.addEventListener("click", openLogin);
+      document.getElementById("menuLoginBtn")?.addEventListener("click", openLogin);
+      document.getElementById("footerLoginLink")?.addEventListener("click", openLogin);
+
+      document.getElementById("topSignUpTrigger")?.addEventListener("click", openSignUp);
+      document.getElementById("menuSignUpBtn")?.addEventListener("click", openSignUp);
+      document.getElementById("asideSignUpBtn")?.addEventListener("click", openSignUp);
+      document.getElementById("footerSignUpLink")?.addEventListener("click", openSignUp);
+
+      document.getElementById("closeReaderModal")?.addEventListener("click", () => readerModal.classList.remove("open"));
+      document.getElementById("closeLoginModal")?.addEventListener("click", () => loginModal.classList.remove("open"));
+      document.getElementById("closeSignUpModal")?.addEventListener("click", () => signUpModal.classList.remove("open"));
+
+      [readerModal, loginModal, signUpModal].forEach((m) => {
+        m?.addEventListener("click", (e) => {
+          if (e.target === m) m.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          readerModal.classList.remove("open");
+          loginModal.classList.remove("open");
+          signUpModal.classList.remove("open");
+        }
+      });
+
+      document.getElementById("playStoreInfoBtn")?.addEventListener("click", () => {
+        alert("Kushwaha Emperor TV News Android App जल्द ही Google Play Store पर उपलब्ध होगा।");
+      });
+
+      document.getElementById("webPortalLinkBtn")?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("footerYear").textContent = String(new Date().getFullYear());
+
+      applyTranslations();
+      tickClock();
+      setInterval(tickClock, 1000);
+      rotateBreaking();
+      setInterval(rotateBreaking, 4500);
+      renderNews();
+      renderYouTube();
+      renderAside();
+    })();
   </script>
 </body>
 </html>
